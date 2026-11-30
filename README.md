@@ -1,95 +1,72 @@
-[README (1).md](https://github.com/user-attachments/files/33629718/README.1.md)
 # BusTrack
 
-Real-time bus tracking web app with student, driver and admin pages.
+منصة Laravel لإدارة النقل الجامعي. يتابع الطالب موقع الباص ووقت وصوله، ويسجّل السائق صعود الركاب، وتدير الجامعة المسارات والجداول والاشتراكات من لوحة واحدة.
 
-Built by Adel Hasan, Fullstack Development, Orange.
+[كود المشروع](bustrack-laravel/) · [دليل المشروع](bustrack-laravel/README.md) · [توثيق الـAPI](bustrack-laravel/docs/API.md)
 
-## Quick links for the instructor
+## الواجهات
 
-| What | Link |
-|---|---|
-| Live app | [Open the app](https://adel-h-hasan.github.io/bus_tracking/bus-tracker/) |
-| Source code | [View on GitHub](https://github.com/Adel-H-Hasan/bus_tracking/tree/main/bus-tracker) |
-| Firebase project | [Open Firebase console](https://console.firebase.google.com/project/bus-tracking-ebf92) |
+| الدور | الوظائف |
+| --- | --- |
+| الطالب | تتبّع الباص، تصفية الباصات حسب المحطة، معرفة وقت الوصول والمقاعد المتبقية، طلب الانتظار، عرض بطاقة QR وسجل الرحلات والدفعات |
+| السائق | بدء الرحلة ومشاركة الموقع، متابعة طلبات الانتظار، ومسح بطاقات الصعود |
+| أدمن الجامعة | إدارة الحافلات والمسارات والجداول والمستخدمين والاشتراكات، وعرض مؤشرات أداء السائقين وتنبيهات الطقس |
+| مالك المنصة | إدارة الجامعات وخطط الاشتراك |
 
-## Demo accounts
+## التشغيل محليًا
 
-Open the live app and sign in with any of these. Each role lands on its own page.
+المتطلبات هي PHP 8.2 أو أحدث مع `pdo_mysql`، وComposer، وNode.js مع npm، وخادم MariaDB أو MySQL. يحتاج تشغيل اختبارات المشروع إلى `pdo_sqlite` أيضًا.
 
-| Role | Email | Password | Opens |
-|---|---|---|---|
-| Admin | adelhasan560@gmail.com | adel44332211 | admin.html |
-| Driver | adelhasan900@gmail.com | adel44332211 | driver.html |
-| Student | adelhasan500@gmail.com | adel44332211 | student.html |
+1. افتح phpMyAdmin وأنشئ قاعدة جديدة باسم `bustrack_laravel`، أو أنشئها من تبويب SQL.
 
-## What it does
+   ```sql
+   CREATE DATABASE IF NOT EXISTS bustrack_laravel
+     CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
 
-- Student: picks a bus, sees its live position and ETA, presses "I'm waiting". Sees "bus full" when capacity is reached.
-- Driver: presses Start trip and shares GPS. Sees waiting-student alert markers with a beep, and adds boarding students.
-- Admin: creates routes (click the map for stops), creates buses, assigns a route and a driver to each bus.
+2. ادخل مجلد Laravel وأنشئ ملف الإعدادات عند التشغيل لأول مرة.
 
-## Tech stack
+   ```powershell
+   cd bustrack-laravel
+   composer install
+   Copy-Item .env.example .env
+   ```
 
-- Frontend: HTML, CSS, JavaScript
-- Map: Leaflet + OpenStreetMap (no API key)
-- Backend: Firebase Authentication (Email/Password) + Realtime Database
-- Hosting: Firebase Hosting
+3. عدّل قيم الاتصال في `.env` حسب إعدادات الخادم. استخدم `mysql` بدل `mariadb` عند تشغيل MySQL.
 
-## Project structure
+   ```dotenv
+   DB_CONNECTION=mariadb
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=bustrack_laravel
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 
-    index.html          login and register
-    student.html        student page
-    driver.html         driver page
-    admin.html          admin page
-    database.rules.json Realtime Database security rules
-    js/firebase-config.js
-    js/common.js        shared helpers, ETA calculation
+4. شغّل أوامر التجهيز والتطوير.
 
-## Run it locally
+   ```powershell
+   composer setup
+   composer dev
+   ```
 
-Firebase Auth needs http(s), not file://. From the project folder:
+ينشئ `composer setup` مفاتيح التطبيق الناقصة، ويشغّل Laravel migrations لإنشاء الجداول وإضافة بيانات العرض المحلية، ويبني ملفات الواجهة. يشغّل `composer dev` خادم التطبيق وReverb وعامل المهام والمجدول. [افتح BusTrack محليًا](http://127.0.0.1:8000/).
 
-    python3 -m http.server 8000
+## حسابات العرض المحلية
 
-Open <http://localhost:8000>
+| الدور | البريد |
+| --- | --- |
+| الطالب | `rider01@bustrack.test` |
+| السائق | `driver02@bustrack.test` |
+| أدمن الجامعة | `admin@bustrack.test` |
+| مالك المنصة | `owner@bustrack.test` |
 
-GPS needs https on real phones, so use the live URL above when testing on a phone.
+كلمة مرور حسابات العرض هي `12345678`. تُنشأ هذه الحسابات عند استخدام `APP_ENV=local`.
 
-## Set up your own Firebase project
+## الاختبارات
 
-1. Go to [Firebase console](https://console.firebase.google.com) and create a project.
-2. Build > Authentication > Get started > enable Email/Password.
-3. Build > Realtime Database > Create database (locked mode).
-4. Realtime Database > Rules tab > paste the content of database.rules.json > Publish.
-5. Project settings > General > Your apps > add a Web app and copy the config object.
-6. Paste the values into js/firebase-config.js. Make sure databaseURL matches the URL shown at the top of the Realtime Database page.
-7. Deploy: firebase deploy
+شغّل الأمر التالي من داخل `bustrack-laravel`.
 
-## Create the admin account
-
-1. Open index.html > Create account (register with the email you want for admin).
-2. Firebase console > Realtime Database > Data > users/(your uid) > change role to admin.
-3. Sign out and sign in again. You are redirected to admin.html.
-
-## First-use flow
-
-1. Admin > Routes: add a route, click the map for each stop, name them, save.
-2. Admin > Buses: add buses, assign a route and a driver (drivers register themselves first).
-3. Driver: open driver.html, press Start trip, allow location. The bus appears live on every map.
-4. Student: open student.html, pick the bus, see the ETA, press I'm waiting. The driver sees the alert marker and hears a beep.
-5. Driver adds each boarding student. At capacity the student page shows "bus full".
-
-## Data layout
-
-    users/{uid}        name, phone, email, role
-    buses/{busId}      name, capacity, routeId, driverId, driverName, driverPhone,
-                       status, lat, lng, updatedAt, passengers/{id}
-    routes/{routeId}   name, stops[{name, lat, lng}]
-    schedules/{id}     busId, routeId, driverId, time, label
-    waiting/{uid}      name, busId, routeId, lat, lng, at
-    comments/{id}      uid, name, text, at
-
-## Notes
-
-- ETA is a straight-line estimate at 28 km/h with a 1.3 road factor. Change etaMinutes in js/common.js to tune it.
+```powershell
+php artisan test
+```
