@@ -1,0 +1,308 @@
+.rider-shell {
+    --primary: #096b57;
+    --soft: #e1f2ec;
+    --bg: #f0f5f2;
+    --ink: #17312d;
+    --muted: #4d655f;
+    --line: #d7e4de;
+    --rider-hero: #112e28;
+    --rider-highlight: #a9e9cd;
+    --rider-panel: #fcfefd;
+    display: block;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.rider-driver {
+    --primary: #234d8d;
+    --soft: #e6effc;
+    --bg: #eef3fa;
+    --ink: #172c45;
+    --muted: #4e637e;
+    --line: #d7e1ee;
+    --rider-hero: #152b49;
+    --rider-highlight: #b9d6ff;
+    --rider-panel: #fcfdff;
+}
+
+.rider-topbar {
+    background: #fff;
+    border-block-end: 1px solid var(--line);
+}
+.rider-topbar-inner {
+    max-width: 1320px;
+    min-height: 68px;
+    margin-inline: auto;
+    padding-inline: clamp(.85rem, 4vw, 3rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+}
+.rider-topbar .brand { font-size: clamp(1.05rem, 3vw, 1.27rem); }
+.rider-topbar .brand-icon {
+    background: var(--primary);
+    color: #fff;
+    border-radius: .7rem;
+    width: 1.95rem;
+    height: 1.95rem;
+}
+.rider-nav, .rider-account-actions {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+}
+.rider-nav a {
+    display: grid;
+    place-items: center;
+    min-height: 42px;
+    padding: .45rem .85rem;
+    border-radius: .7rem;
+    color: var(--muted);
+    text-align: center;
+    text-decoration: none;
+    font-weight: 650;
+    white-space: nowrap;
+}
+.rider-nav a:hover, .rider-nav a[aria-current="page"] {
+    color: var(--primary);
+    background: var(--soft);
+}
+.rider-account-actions button { min-height: 36px; padding: .3rem .7rem; font-size: .85rem; }
+.rider-shell .content {
+    max-width: 1320px;
+    padding: clamp(1rem, 3.5vw, 2.65rem) clamp(.85rem, 4vw, 3rem);
+}
+.rider-shell .page-head { margin-bottom: 1rem; }
+.rider-shell .page-head h1 { margin-bottom: .32rem; font-size: clamp(1.85rem, 3.5vw, 2.65rem); }
+.rider-shell .page-head p:last-child { margin-bottom: 0; }
+.rider-shell .rider-campus {
+    color: var(--primary);
+    font-size: .78rem;
+    font-weight: 750;
+    margin-block-end: .34rem;
+}
+.rider-shell .panel {
+    border-radius: .95rem;
+    border-color: var(--line);
+    box-shadow: 0 6px 20px #162e3910;
+}
+.rider-shell .panel h2 { font-size: 1.15rem; }
+.rider-shell button, .rider-shell .button { border-radius: .62rem; }
+.rider-shell :is(input:not([type="checkbox"]), select, textarea) { border-color: #a9bbb7; border-radius: .57rem; }
+.rider-shell .ghost { background: #fff; }
+.rider-shell .weather-card { margin-block-end: 1rem; border-radius: .75rem; font-size: .87rem; }
+.rider-shell .weather-line { gap: .25rem .6rem; }
+
+.map-key { display: flex; flex-wrap: wrap; gap: .25rem .95rem; padding: .58rem .25rem 0; color: var(--muted); font-size: .79rem; }
+.map-key span { display: inline-flex; align-items: center; gap: .32rem; }
+.map-key span::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--map-key-color); }
+.map-key-bus { --map-key-color: #096b57; }
+.map-key-stop { --map-key-color: #2a7f76; }
+.map-key-pickup { --map-key-color: #3868ba; }
+.map-key-wait { --map-key-color: #d88216; }
+
+.rider-bus-detail {
+    margin: 0;
+    padding: .95rem;
+    border-radius: .75rem;
+    background: var(--rider-hero);
+    color: #f3f8f7;
+}
+.rider-bus-detail h3 {
+    margin: 0;
+    font-size: clamp(1.12rem, 2.3vw, 1.48rem);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+.rider-bus-detail p { margin-block: .28rem 0; }
+.rider-bus-detail a { color: var(--rider-highlight); }
+.rider-bus-detail :is(.muted, .ride-route, .ride-contact) { color: #d7e5e5; font-size: .82rem; }
+.ride-bus-title {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: .55rem;
+}
+.ride-bus-title .pill { color: #083b2f; background: #c5eddd; }
+.ride-bus-title .pill[data-state="offline"] { color: #27394a; background: #e0e7ec; }
+.ride-bus-title .pill[data-state="full"] { color: #762c18; background: #ffdecf; }
+.ride-stats {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: .55rem;
+    margin: .75rem 0 0;
+}
+.ride-stats > div { min-width: 0; padding: .55rem .65rem; border: 1px solid #ffffff24; background: #ffffff12; border-radius: .6rem; }
+.ride-stats dt { color: #dce8eb; font-size: .75rem; }
+.ride-stats dd { margin: .2rem 0 0; color: var(--rider-highlight); font-weight: 750; font-size: 1.17rem; line-height: 1.3; }
+.ride-stats dd[data-unavailable] { font-size: .88rem; line-height: 1.45; }
+.ride-stats small { display: block; color: #dce8eb; margin-block-start: .24rem; font-size: .75rem; overflow-wrap: anywhere; }
+.ride-stats bdi { overflow-wrap: anywhere; }
+
+.ride-actions h2 { margin-block-end: .7rem; }
+.ride-actions .panel-heading h2 { margin: 0; }
+.pickup-fields { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; align-items: end; }
+.pickup-fields button { min-height: 41px; padding-inline: .65rem; font-size: .83rem; }
+.student-wait p { margin: 0; font-size: .83rem; }
+.rider-consent {
+    padding: .5rem .6rem;
+    border: 1px solid var(--line);
+    border-radius: .55rem;
+    background: var(--rider-panel);
+    color: var(--muted);
+    line-height: 1.4;
+}
+.rider-consent input { flex: 0 0 auto; }
+.rider-text-link { font-size: .8rem; max-width: max-content; }
+.driver-board { display: grid; gap: .48rem; }
+.driver-board > button[data-camera] { min-height: 50px; }
+.driver-board .inline input { min-width: 0; flex-basis: 7rem; }
+.driver-board [data-camera-preview] { width: 100%; max-height: 280px; background: var(--rider-hero); }
+.driver-service-actions { display: flex; flex-wrap: wrap; gap: .4rem; padding-block-start: .75rem; border-block-start: 1px solid var(--line); }
+.driver-service-actions button { padding: .35rem .55rem; font-size: .81rem; min-height: 39px; }
+.driver-service-actions .end-trip { color: #8d3029; border-color: #e4c5bd; }
+.driver-activity { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#driver-pickups, #driver-schedule { scroll-margin-block-start: 1rem; }
+.ride-list li { flex-wrap: wrap; }
+.ride-list .ride-list-person { flex: 1 1 8rem; min-width: 0; }
+.ride-list .ride-list-person strong, .ride-list .ride-list-person small { display: block; }
+.rider-feedback p { overflow-wrap: anywhere; white-space: pre-wrap; }
+.rider-ticket {
+    padding: .86rem .95rem;
+    border: 1px solid var(--line);
+    border-radius: .72rem;
+    background: var(--rider-panel);
+    overflow-wrap: anywhere;
+}
+.rider-ticket + .rider-ticket { margin-block-start: .65rem; }
+.rider-ticket h3 { margin: 0; font-size: 1.03rem; }
+.rider-ticket small { color: var(--muted); }
+.rider-ticket-top, .rider-ticket-actions { display: flex; justify-content: space-between; gap: .55rem; align-items: center; flex-wrap: wrap; }
+.rider-ticket-actions { margin-block-start: .65rem; padding-block-start: .65rem; border-block-start: 1px dashed #c8d9d0; }
+.rider-ticket-wallet { border-inline-start: .25rem solid var(--primary); }
+.rider-ticket-actions form button { min-height: 40px; }
+.rider-shell .checkout-grid { max-width: 950px; border-radius: .95rem; box-shadow: 0 8px 32px #162e3915; border-color: var(--line); }
+.rider-shell .checkout-summary { background: var(--rider-hero); }
+.rider-shell .checkout-confirm { background: var(--primary); }
+.rider-profile-header { display: flex; align-items: center; gap: .75rem; margin-block-end: 1.1rem; }
+.rider-profile-header h2, .rider-profile-header p { margin: 0; overflow-wrap: anywhere; }
+.rider-avatar { flex-shrink: 0; display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border-radius: .85rem; background: var(--soft); color: var(--primary); font-size: 1.35rem; font-weight: 750; }
+.rider-profile-links { display: flex; flex-wrap: wrap; gap: .65rem 1.15rem; margin-block: .95rem 0; }
+
+@media (max-width: 880px) {
+    .pickup-fields { grid-template-columns: 1fr; }
+    .rider-topbar-inner { gap: .35rem; }
+    .rider-nav a { padding-inline: .5rem; }
+}
+
+@media (max-width: 700px) {
+    .rider-shell .content { padding-block-end: calc(5.4rem + env(safe-area-inset-bottom)); }
+    .rider-topbar-inner { min-height: 56px; }
+    .rider-nav {
+        position: fixed;
+        z-index: 700;
+        inset: auto 0 0;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: stretch;
+        padding: .42rem .6rem calc(.42rem + env(safe-area-inset-bottom));
+        box-shadow: 0 -3px 20px #162e3912;
+        border-block-start: 1px solid var(--line);
+        background: #fff;
+    }
+    .rider-nav a {
+        white-space: normal;
+        line-height: 1.25;
+        min-height: 44px;
+        padding: .42rem .25rem;
+        font-size: .85rem;
+    }
+    .rider-shell .panel { padding: .82rem; }
+    .pickup-fields { grid-template-columns: minmax(0, 1fr) auto; }
+    .rider-ticket { padding: .7rem; }
+}
+
+@media (max-width: 370px) {
+    .pickup-fields { grid-template-columns: 1fr; }
+    .rider-topbar .brand-icon { width: 1.65rem; height: 1.65rem; }
+    .rider-account-actions button { padding-inline: .45rem; font-size: .78rem; }
+}
+
+.rider-shell .status[data-state="polling"], .rider-shell .status[data-state="reconnecting"] { color: #704a19; background: #fbedd4; }
+.pass-preview { background: #eef5f1; }
+.pass-preview .boarding-pass { padding: 0 1rem 1rem; overflow: hidden; border-radius: 1rem; }
+.pass-preview-header { background: #112e28; color: white; margin-inline: -1rem; padding: 1.2rem .8rem; }
+.pass-preview-header .eyebrow { margin-bottom: .35rem; color: #a9e9cd; font-size: .82rem; }
+.pass-preview-header h1 { margin: 0; }
+.pass-preview-details { padding-block: .9rem .65rem; border-block-end: 1px dashed #adc6b9; }
+.pass-preview-details p { margin-block-end: .2rem; }
+.pass-preview .qr { margin: .55rem auto .15rem; }
+@media print {
+    .pass-preview { background: #fff; }
+    .pass-preview-header { background: transparent; color: #000; }
+    .pass-preview-header .eyebrow { color: #333; }
+}
+
+.rider-shell .checkout-amount-label { margin: .8rem 0 0; color: #cfdfdc; font-size: .85rem; }
+.rider-shell .checkout-total { margin-block-end: .45rem; }
+.rider-shell .test-card { font-size: .85rem; }
+.rider-shell .test-card dd { white-space: nowrap; }
+
+/* Student trip and subscription pages */
+.workspace-shell .student-ride .map { height: clamp(205px, 34svh, 340px); }
+.student-ride .ride-bus-title h3 { margin: 0; font-size: 1.1rem; overflow-wrap: anywhere; }
+.student-ride .ride-route { margin: .18rem 0 0; color: var(--muted); font-size: .83rem; overflow-wrap: anywhere; }
+.student-ride .fleet-contact { justify-content: flex-start; gap: .35rem .65rem; margin-block-start: .5rem; }
+.student-ride .ride-stats { margin-block-start: .5rem; }
+.student-ride .ride-stats > div { background: #f5f8ff; }
+.student-ride .ride-stats :is(dt, small) { color: var(--muted); }
+.student-ride .ride-stats dd { color: var(--primary); font-size: 1.3rem; }
+.student-ride .ride-stats dd[data-unavailable] { font-size: .9rem; }
+.student-pickup { margin-block-start: .65rem; }
+.student-ride-actions { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.student-pickup .student-ride-actions > button { min-height: 39px; }
+.student-pickup > p { margin: .45rem 0 0; font-size: .82rem; }
+.student-wait { gap: .55rem; margin-block-start: .65rem; padding-block-start: .65rem; border-block-start: 1px solid var(--line); }
+.student-feedback-link { width: fit-content; font-size: .83rem; }
+.student-bus-dialog {
+    width: min(33rem, calc(100% - 1.25rem));
+    max-height: calc(100dvh - 2rem);
+    padding: 1rem;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    box-shadow: 0 12px 46px #121d4c33;
+}
+.student-bus-dialog::backdrop { background: #121c3a66; }
+.student-bus-dialog h2 { font-size: 1.15rem; }
+.student-pass-stack { display: grid; gap: .85rem; }
+.workspace-shell .student-pass-stack > .panel { margin: 0; min-width: 0; }
+.student-history-tabs { display: flex; flex-wrap: wrap; gap: .45rem; margin-block-end: .75rem; }
+@media (max-width: 760px) {
+    .workspace-shell .student-ride .map { height: clamp(170px, 26svh, 245px); }
+    .student-ride .ride-stats > div { padding-inline: .47rem; }
+    .student-ride .ride-stats dd { font-size: 1.12rem; }
+}
+
+.student-bus-dialog .bus-stop-filter {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: .28rem;
+    font-size: .84rem;
+}
+.workspace-shell .student-bus-dialog .bus-list button {
+    display: grid;
+    gap: .32rem;
+    padding: .54rem .65rem;
+}
+.bus-option-heading, .bus-option-comparison { display: flex; gap: .4rem .8rem; align-items: baseline; }
+.bus-option-heading { justify-content: space-between; }
+.bus-option-heading > bdi, .bus-option-stop { overflow-wrap: anywhere; }
+.bus-option-comparison { flex-wrap: wrap; color: var(--muted); font-size: .8rem; font-weight: 500; }
+.bus-option-comparison > span { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: .12rem .35rem; }
+.bus-option-comparison small { font-size: .76rem; }
+.bus-option-comparison strong { color: var(--ink); }
+.bus-option-stop { color: var(--muted); font-size: .75rem; }
